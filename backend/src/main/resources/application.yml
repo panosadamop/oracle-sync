@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: oracle-sync-backend
+
+  data:
+    mongodb:
+      uri: mongodb://admin:password@localhost:27017/oracle_sync?authSource=admin
+      database: oracle_sync
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: 8080
+
+# Oracle Data Source Configurations
+oracle:
+  source:
+    # Oracle 12c source database
+    url: jdbc:oracle:thin:@//source-host:1521/SOURCE_SERVICE
+    username: source_user
+    password: source_password
+    driver-class-name: oracle.jdbc.OracleDriver
+    pool:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+
+  target:
+    # Oracle 19c target database
+    url: jdbc:oracle:thin:@//target-host:1521/TARGET_SERVICE
+    username: target_user
+    password: target_password
+    driver-class-name: oracle.jdbc.OracleDriver
+    pool:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+
+migration:
+  default-bulk-size: 1000
+  max-bulk-size: 10000
+  scheduler:
+    pool-size: 5
+  async:
+    core-pool-size: 4
+    max-pool-size: 8
+    queue-capacity: 50
+
+logging:
+  level:
+    com.oraclesync: DEBUG
+    org.springframework.jdbc: INFO
